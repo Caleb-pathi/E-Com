@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+    <div class="py-12 px-6 bg-gray-100 text-center">
+        <h1 class="text-4xl font-bold text-gray-800">About ThriftNest</h1>
+        <p class="mt-4 text-lg text-gray-600">A simple way to buy and sell items in your community.</p>
+    </div>
+
+    <div class="container mx-auto py-12 px-6">
+        <h2 class="text-3xl font-semibold text-gray-800 text-center">Our Mission</h2>
+        <p class="mt-4 text-lg text-gray-600 text-center">ThriftNest is designed to connect buyers and sellers seamlessly, making local transactions easier and safer.</p>
+    </div>
+
+    <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 py-12 px-6">
+        <div class="p-6 bg-white rounded-xl shadow-md text-center">
+            <h3 class="text-xl font-semibold">Easy Listings</h3>
+            <p class="text-gray-600 mt-2">List your items in just a few clicks.</p>
+        </div>
+        <div class="p-6 bg-white rounded-xl shadow-md text-center">
+            <h3 class="text-xl font-semibold">Secure Messaging</h3>
+            <p class="text-gray-600 mt-2">Chat safely with buyers and sellers.</p>
+        </div>
+        <div class="p-6 bg-white rounded-xl shadow-md text-center">
+            <h3 class="text-xl font-semibold">Local Focus</h3>
+            <p class="text-gray-600 mt-2">Find great deals in your area.</p>
+        </div>
+    </div>
+
+    <div class="bg-teal-500 py-12 px-6 text-center text-white">
+        <h2 class="text-3xl font-bold">Join ThriftNest Today</h2>
+        <p class="mt-4 text-lg">Start buying and selling in minutes.</p>
+        <a href="{% url 'core:signup' %}" class="mt-6 inline-block bg-white text-teal-500 py-3 px-6 rounded-2xl font-semibold transform transition:transform duration-300 ease-in-out hover:scale-110">Sign Up</a>
+    </div>
+{% endblock %}

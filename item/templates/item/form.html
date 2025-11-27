@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-6 text-3xl text-center">{{ title }}</h1>
+
+<form method="post" action="." enctype="multipart/form-data" class="max-w-2xl mx-auto p-6 bg-white shadow-md rounded-xl">
+    {% csrf_token %}
+
+    <div class="space-y-4">
+        {{ form.as_p }}
+    </div>
+
+    {% if form.errors or form.non_field_errors %}
+        <div class="mb-3 p-4 bg-red-100 text-red-700 rounded-xl">
+            {% for field in form %}
+                {{ field.errors }}
+            {% endfor %}
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <button class="mt-6 w-full py-4 px-8 text-lg bg-teal-500 hover:bg-teal-700 rounded-xl text-white transition-all">Submit</button>
+</form>
+{% endblock %}
